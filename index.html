@@ -2164,6 +2164,13 @@
     if (document.readyState === 'interactive' || document.readyState === 'complete') {
       renderAll();
     }
+
+    // Register Service Worker for 100% offline cold-launch on GitHub Pages / HTTPS
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
