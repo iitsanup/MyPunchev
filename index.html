@@ -1239,36 +1239,6 @@
       `;
     }
 
-    // Default Pre-Seeded State matching User's Exact Profile
-    function getDefaultState() {
-      return {
-        purchaseDate: '2026-05-12',
-        currentOdo: 12000,
-        settings: {
-          petrolPrice: 102,
-          petrolMileage: 16,
-          maintSavingsPerKm: 0.40,
-          financedGap: 441000, // ₹3.5L upfront gap + proportionate 7-yr loan interest
-          upfrontGap: 350000,
-          loanAmount: 1000000,
-          monthlyEmi: 15000,
-          tenureMonths: 84,
-          emisPaid: 7,
-          ev7YrResale: 400000,
-          petrol7YrResale: 350000
-        },
-        chargingLogs: [
-          { id: 101, date: '2026-05-28', odo: 1450, socStart: 24, socEnd: 100, kwh: 30.4, type: 'Office Free AC', cost: 0, whKm: 121 },
-          { id: 102, date: '2026-06-19', odo: 3100, socStart: 20, socEnd: 100, kwh: 32.0, type: 'Office Free AC', cost: 0, whKm: 122 },
-          { id: 103, date: '2026-07-14', odo: 4650, socStart: 18, socEnd: 85, kwh: 26.8, type: 'Public DC Fast', cost: 680, whKm: 126 },
-          { id: 104, date: '2026-08-08', odo: 6200, socStart: 22, socEnd: 100, kwh: 31.2, type: 'Office Free AC', cost: 0, whKm: 120 },
-          { id: 105, date: '2026-09-05', odo: 7800, socStart: 25, socEnd: 100, kwh: 30.0, type: 'Home AC 7.2kW', cost: 720, whKm: 122 },
-          { id: 106, date: '2026-10-11', odo: 9400, socStart: 19, socEnd: 90, kwh: 28.4, type: 'Public DC Fast', cost: 950, whKm: 125 },
-          { id: 107, date: '2026-11-18', odo: 10950, socStart: 28, socEnd: 100, kwh: 28.8, type: 'Office Free AC', cost: 0, whKm: 121 },
-          { id: 108, date: '2026-12-20', odo: 12000, socStart: 20, socEnd: 100, kwh: 32.0, type: 'Home AC 7.2kW', cost: 1150, whKm: 123 }
-        ],
-        // Note: Historical summary covers full 12,000 km & ₹3,500 spend seamlessly
-        baselineTotalKwh: 1464,
     // Default Generic Starter State (Safe for Public Hosting)
     function getDefaultState() {
       const today = todayStr();
