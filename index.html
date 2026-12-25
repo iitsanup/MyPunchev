@@ -2157,6 +2157,13 @@
       }, 4000);
     }
 
-    // =========================================================
-    // EXCEL / CSV BULK IMPORT WORKFLOW
-// ... existing code ... -->
+    // Initialize Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+    if (document.readyState === 'interactive' || document.readyState === 'complete') {
+      renderAll();
+    }
+  </script>
+</body>
+</html>
