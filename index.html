@@ -1269,45 +1269,45 @@
         ],
         // Note: Historical summary covers full 12,000 km & ₹3,500 spend seamlessly
         baselineTotalKwh: 1464,
+    // Default Generic Starter State (Safe for Public Hosting)
+    function getDefaultState() {
+      const today = todayStr();
+      return {
+        purchaseDate: today,
+        currentOdo: 0,
+        settings: {
+          petrolPrice: 100,
+          petrolMileage: 15,
+          maintSavingsPerKm: 0.40,
+          financedGap: 350000,
+          upfrontGap: 300000,
+          loanAmount: 1000000,
+          monthlyEmi: 15000,
+          tenureMonths: 84,
+          emisPaid: 0,
+          ev7YrResale: 400000,
+          petrol7YrResale: 350000
+        },
+        chargingLogs: [],
+        baselineTotalKwh: 0,
         milestones: [
-          { id: 'm1', title: '1st Free Service (Inspection)', dueKm: 1500, done: true, doneOdo: 1480, note: 'Labour free checkup' },
-          { id: 'm2', title: '2nd Free Service + Gear Oil + Tyre Rotation', dueKm: 7500, done: true, doneOdo: 7540, note: 'First transaxle oil change done' },
-          { id: 'm3', title: '3rd Free Service + Cabin Filter + Alignment', dueKm: 15000, done: false, doneOdo: null, note: 'Due in 3,000 km (Warranty critical)' },
+          { id: 'm1', title: '1st Free Service (Inspection)', dueKm: 1500, done: false, doneOdo: null, note: 'Labour free checkup' },
+          { id: 'm2', title: '2nd Free Service + Gear Oil + Tyre Rotation', dueKm: 7500, done: false, doneOdo: null, note: 'First transaxle oil change' },
+          { id: 'm3', title: '3rd Free Service + Cabin Filter + Alignment', dueKm: 15000, done: false, doneOdo: null, note: 'Warranty critical check' },
           { id: 'm4', title: '4th Paid Service + Tyre Rotation', dueKm: 22500, done: false, doneOdo: null, note: '6-month / 7,500 km interval' },
           { id: 'm5', title: 'Major Service: Gear Oil Change (30k)', dueKm: 30000, done: false, doneOdo: null, note: 'Every 30,000 km / 2 years' },
           { id: 'm6', title: 'Brake Fluid Replacement (45k)', dueKm: 45000, done: false, doneOdo: null, note: 'Every 45,000 km / 2 years' },
           { id: 'm7', title: 'HV Battery & Motor Coolant Flush (60k)', dueKm: 60000, done: false, doneOdo: null, note: 'Every 60,000 km / 3 years' }
         ],
-        serviceLogs: [
-          { id: 201, date: '2026-06-05', odo: 1480, category: 'Scheduled Service', cost: 0, workshop: 'Tata EV Authorized', jobCard: 'JC-1042', notes: '1st Free Service, BMS diagnostic OK, 100% SoH' },
-          { id: 202, date: '2026-09-22', odo: 7540, category: 'Scheduled Service', cost: 1650, workshop: 'Tata EV Authorized', jobCard: 'JC-2891', notes: '2nd Free Service, Gear oil changed, 4-wheel tyre rotation done' }
-        ],
+        serviceLogs: [],
         batteryLogs: [
-          { id: 301, date: '2026-05-12', odo: 25, soh: 100.0, range: 336, notes: 'Delivery day 100% charge baseline' },
-          { id: 302, date: '2026-07-15', odo: 4700, soh: 99.8, range: 335, notes: 'Monthly 100% AC slow charge calibration' },
-          { id: 303, date: '2026-09-22', odo: 7540, soh: 99.6, range: 334, notes: '2nd service BMS printout verified' },
-          { id: 304, date: '2026-12-20', odo: 12000, soh: 99.4, range: 332, notes: '100% AC balance at office, underbody clean' }
+          { id: 1, date: today, odo: 0, soh: 100.0, range: 335, notes: 'Delivery day baseline' }
         ],
         documents: [
-          { id: 401, title: '15-Yr Lifetime HV Battery Warranty', expiry: '2041-05-11', ref: '1st Owner Unlimited km' },
-          { id: 402, title: 'Comprehensive Insurance (Zero-Dep + Battery)', expiry: '2027-05-11', ref: 'Renew before May 2027' },
-          { id: 403, title: 'Standard Vehicle Warranty (3 Yr / 1.25L km)', expiry: '2029-05-11', ref: 'Active' },
-          { id: 404, title: 'Tata EV Roadside Assistance (RSA)', expiry: '2027-05-11', ref: '24x7 Toll-Free' }
+          { id: 1, title: '15-Yr Lifetime HV Battery Warranty', expiry: '2041-01-01', ref: '1st Owner Unlimited km' },
+          { id: 2, title: 'Comprehensive Insurance (Zero-Dep + Battery)', expiry: today, ref: 'Update renewal date' }
         ],
-        trips: [
-          {
-            id: 501,
-            title: 'Bangalore → Mangalore (Sample Trip)',
-            date: '2026-12-26',
-            distanceKm: 720,
-            startOdo: 12000,
-            expenses: [
-              { id: 5001, category: 'DC Fast Charging', amount: 480, location: 'Hassan (Zeon)', notes: '22 kWh top-up' },
-              { id: 5002, category: 'FASTag / Toll', amount: 340, location: 'Nelamangala–Hassan', notes: 'Round trip tolls' },
-              { id: 5003, category: 'Food & Tea', amount: 650, location: 'Sakleshpur', notes: 'Breakfast & coffee' }
-            ]
-          }
-        ]
+        trips: []
       };
     }
 
